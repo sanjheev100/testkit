@@ -1,0 +1,36 @@
+<!-- test-client.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Socket.IO Test</title>
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+</head>
+<body>
+    <h1>Testing Socket.IO Connection</h1>
+    <div id="status">Connecting...</div>
+    
+    <script>
+        const socket = io('http://localhost:5000');
+        const status = document.getElementById('status');
+        
+        socket.on('connect', () => {
+            console.log('✅ Connected:', socket.id);
+            status.innerHTML = '✅ Connected: ' + socket.id;
+        });
+        
+        socket.on('disconnect', (reason) => {
+            console.log('❌ Disconnected:', reason);
+            status.innerHTML = '❌ Disconnected: ' + reason;
+        });
+        
+        socket.on('connect_error', (error) => {
+            console.error('❌ Connection error:', error);
+            status.innerHTML = '❌ Error: ' + error.message;
+        });
+        
+        socket.on('connected', (data) => {
+            console.log('Server welcome:', data);
+        });
+    </script>
+</body>
+</html>

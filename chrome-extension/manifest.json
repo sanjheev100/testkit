@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Real-time Audio Transcription",
+  "version": "1.0",
+  "description": "Captures tab and mic audio for real-time transcription via Deepgram",
+  "permissions": [
+    "tabCapture",
+    "activeTab",
+    "storage",
+    "offscreen"
+  ],
+  "host_permissions": [
+    "http://localhost:5000/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Audio Transcription"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["offscreen.html", "offscreen.js", "socket.io.min.js"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
